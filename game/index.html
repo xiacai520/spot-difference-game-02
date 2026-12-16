@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Row — Night Market Twins</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <h1>Lantern Row</h1>
+        <p>Night Market Twins · a spot-the-difference hunt</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-sound" type="button" title="Toggle sound (S)">Sound on</button>
+      <button id="btn-menu" type="button" title="Level map (Esc)">Level map</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-cell hud-level">
+      <span class="hud-label">Scene</span>
+      <strong id="hud-scene">1 · Lantern Row</strong>
+    </div>
+    <div class="hud-cell hud-remaining">
+      <span class="hud-label">Differences left</span>
+      <strong><span id="hud-left">7</span><small id="hud-total"> / 7</small></strong>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Time</span>
+      <strong id="hud-time">3:00</strong>
+      <div class="time-track"><div id="time-fill"></div></div>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Score</span>
+      <strong id="hud-score">0</strong>
+      <span id="hud-combo" class="combo">combo ×1</span>
+    </div>
+    <div class="hud-cell">
+      <span class="hud-label">Mistakes</span>
+      <strong id="hud-mistakes">0</strong>
+      <span class="hud-note">−5s each</span>
+    </div>
+    <div class="hud-buttons">
+      <button id="btn-hint" type="button" title="Reveal a hint ring (H)">Hint <b id="hint-count">3</b></button>
+      <button id="btn-lens" type="button" title="Magnifier lens (M)" aria-pressed="false">Lens</button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-restart" type="button" title="Restart scene (R)">Restart</button>
+    </div>
+  </section>
+
+  <p id="message" role="status">Study both panels. Click a difference on either picture — found spots are ringed on both.</p>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag tag-a">A</span> Original</figcaption>
+      <canvas id="panel-a" width="1120" height="840" aria-label="Original picture"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag tag-b">B</span> Twin</figcaption>
+      <canvas id="panel-b" width="1120" height="840" aria-label="Twin picture with differences"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div class="overlay-card">
+        <h2 id="overlay-title">Paused</h2>
+        <p id="overlay-text">Take a breath. The lanterns wait.</p>
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <div class="overlay-actions">
+          <button id="overlay-primary" type="button">Resume</button>
+          <button id="overlay-secondary" type="button">Level map</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footbar">
+    <span><kbd>←↑↓→</kbd> move crosshair</span>
+    <span><kbd>Enter</kbd> mark</span>
+    <span><kbd>H</kbd> hint</span>
+    <span><kbd>M</kbd> magnifier</span>
+    <span><kbd>P</kbd> pause</span>
+    <span><kbd>R</kbd> restart</span>
+    <span><kbd>1–6</kbd> scenes</span>
+    <span class="foot-note">Works offline · progress saved on this device</span>
+  </footer>
+
+  <section id="level-map" hidden aria-label="Level map">
+    <div class="map-card">
+      <h2>Choose a scene</h2>
+      <p>Six hand-built twin pictures. Clear one to unlock the next; stars reward speed, few mistakes and unused hints.</p>
+      <div id="level-grid"></div>
+      <button id="btn-close-map" type="button">Back to the hunt</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
